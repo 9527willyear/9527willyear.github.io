@@ -4,18 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="9527 的技术学习笔记：Linux、Python 自动化与车载测试。">
-  <title>9527 · 学习笔记</title>
+  <title>9527 学习笔记</title>
   <style>
     :root {
       color-scheme: light;
-      --bg: #f5f7fb;
-      --surface: rgba(255, 255, 255, 0.9);
-      --text: #172033;
-      --muted: #657086;
-      --line: #e4e9f2;
-      --primary: #5267df;
-      --primary-dark: #3e50bd;
-      --shadow: 0 14px 40px rgba(39, 53, 90, 0.08);
+      --brand: #3451b2;
+      --brand-hover: #3a5ccc;
+      --text: #3c3c43;
+      --text-light: #67676c;
+      --background: #ffffff;
+      --background-alt: #f6f6f7;
+      --divider: #e2e2e3;
     }
 
     * { box-sizing: border-box; }
@@ -24,409 +23,237 @@
       margin: 0;
       min-width: 320px;
       color: var(--text);
-      background:
-        radial-gradient(circle at 8% 2%, rgba(112, 137, 255, 0.13), transparent 27rem),
-        radial-gradient(circle at 96% 28%, rgba(89, 199, 178, 0.1), transparent 24rem),
-        var(--bg);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
-      line-height: 1.6;
+      background: var(--background);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      line-height: 1.7;
     }
 
     a { color: inherit; text-decoration: none; }
 
-    .container {
-      width: min(1080px, calc(100% - 48px));
-      margin: 0 auto;
+    .nav {
+      border-bottom: 1px solid var(--divider);
+      background: var(--background);
     }
 
-    .header {
+    .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 88px;
+      width: min(1152px, calc(100% - 48px));
+      height: 64px;
+      margin: 0 auto;
     }
 
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .brand-mark {
-      display: grid;
-      width: 42px;
-      height: 42px;
-      place-items: center;
-      border-radius: 13px;
-      color: #fff;
-      background: linear-gradient(135deg, #7085f3, #4357c6);
-      box-shadow: 0 8px 20px rgba(82, 103, 223, 0.25);
-      font-size: 14px;
-      letter-spacing: -0.03em;
-    }
-
-    .brand small {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      line-height: 1.2;
-    }
-
-    .github-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 15px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.65);
-      color: #4d5870;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 600;
-      transition: border-color 0.2s, background 0.2s;
     }
 
-    .github-link:hover {
-      border-color: #c4cde0;
-      background: #fff;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
     }
+
+    .nav-links a:hover { color: var(--brand); }
 
     .hero {
-      max-width: 760px;
-      padding: 72px 0 56px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 18px;
-      color: var(--primary-dark);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-    }
-
-    .eyebrow::before {
-      width: 22px;
-      height: 2px;
-      border-radius: 2px;
-      background: var(--primary);
-      content: "";
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 76px 24px 64px;
+      text-align: center;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(34px, 5vw, 56px);
-      font-weight: 750;
-      letter-spacing: -0.045em;
-      line-height: 1.22;
-    }
-
-    h1 span { color: var(--primary); }
-    h1 .title-line { color: var(--text); white-space: nowrap; }
-    h1 .title-line span { color: var(--primary); }
-
-    .hero-description {
-      max-width: 590px;
-      margin: 22px 0 0;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.9;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      margin-bottom: 22px;
-    }
-
-    .section-heading h2 {
-      margin: 0;
-      font-size: 21px;
+      color: var(--brand);
+      font-size: 46px;
+      font-weight: 700;
       letter-spacing: -0.02em;
+      line-height: 1.3;
     }
 
-    .section-heading p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
+    .hero-text {
+      margin: 12px 0 0;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .hero-tagline {
+      margin: 20px 0 0;
+      color: var(--text-light);
+      font-size: 16px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      min-width: 112px;
+      padding: 9px 20px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .button-primary {
+      color: #ffffff;
+      background: var(--brand);
+    }
+
+    .button-primary:hover { background: var(--brand-hover); }
+
+    .button-alt {
+      border-color: var(--divider);
+      background: var(--background-alt);
+    }
+
+    .button-alt:hover { background: #eeeeef; }
+
+    .content {
+      width: min(960px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 12px 0 72px;
+    }
+
+    .content h2 {
+      margin: 0 0 20px;
+      font-size: 22px;
+      line-height: 1.5;
     }
 
     .projects {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-      padding-bottom: 72px;
+      gap: 16px;
     }
 
-    .card {
-      --accent: #5267df;
-      --accent-soft: #eef1ff;
-      position: relative;
-      display: flex;
-      min-height: 264px;
-      flex-direction: column;
-      overflow: hidden;
-      padding: 28px;
-      border: 1px solid rgba(222, 228, 239, 0.9);
-      border-radius: 22px;
-      background: var(--surface);
-      box-shadow: 0 5px 18px rgba(39, 53, 90, 0.025);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    .project {
+      display: block;
+      padding: 24px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: var(--background-alt);
     }
 
-    .card::after {
-      position: absolute;
-      top: -75px;
-      right: -60px;
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      content: "";
-      opacity: 0.65;
-      pointer-events: none;
-    }
+    .project:hover { border-color: var(--brand); }
 
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: color-mix(in srgb, var(--accent) 30%, white);
-      box-shadow: var(--shadow);
-    }
-
-    .card.python { --accent: #a66a12; --accent-soft: #fff3d8; }
-    .card.terminal { --accent: #277e70; --accent-soft: #e4f7f1; }
-    .card.car { --accent: #b45764; --accent-soft: #ffedf0; }
-
-    .card-top {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .icon {
-      display: grid;
-      width: 48px;
-      height: 48px;
-      place-items: center;
-      border-radius: 14px;
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .card-number {
-      color: #a3acbd;
-      font-family: "Segoe UI", sans-serif;
-      font-size: 13px;
+    .project h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      line-height: 1.6;
     }
 
-    .card h3 {
-      margin: 20px 0 8px;
-      font-size: 21px;
-      letter-spacing: -0.02em;
-      line-height: 1.4;
-    }
+    .project:hover h3 { color: var(--brand); }
 
-    .card-description {
+    .project p {
       margin: 0;
-      color: var(--muted);
+      color: var(--text-light);
       font-size: 14px;
       line-height: 1.8;
     }
 
-    .card-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: auto;
-      padding-top: 22px;
+    .project-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--brand);
+      font-size: 14px;
+      font-weight: 500;
     }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      color: #788297;
-      font-size: 12px;
-    }
-
-    .tags span {
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: #f2f4f8;
-    }
-
-    .arrow {
-      display: grid;
-      width: 30px;
-      height: 30px;
-      flex: 0 0 auto;
-      place-items: center;
-      border-radius: 50%;
-      color: var(--accent);
-      background: var(--accent-soft);
-      font-size: 18px;
-      transition: transform 0.2s;
-    }
-
-    .card:hover .arrow { transform: translateX(3px); }
 
     .footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 25px 0 30px;
-      border-top: 1px solid var(--line);
-      color: #8790a2;
-      font-size: 12px;
-    }
-
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .status::before {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #49a88f;
-      box-shadow: 0 0 0 4px rgba(73, 168, 143, 0.1);
-      content: "";
+      padding: 24px;
+      border-top: 1px solid var(--divider);
+      color: var(--text-light);
+      font-size: 14px;
+      text-align: center;
     }
 
     :focus-visible {
-      outline: 3px solid rgba(82, 103, 223, 0.35);
-      outline-offset: 4px;
+      outline: 3px solid rgba(52, 81, 178, 0.3);
+      outline-offset: 3px;
     }
 
-    @media (max-width: 700px) {
-      .container { width: min(100% - 32px, 540px); }
-      .header { min-height: 76px; }
-      .github-link span { display: none; }
-      .github-link { padding: 9px 11px; }
-      .hero { padding: 48px 0 42px; }
-      h1 { font-size: clamp(26px, 8.2vw, 34px); letter-spacing: -0.04em; }
-      .hero-description { font-size: 15px; }
-      .projects { grid-template-columns: 1fr; gap: 16px; padding-bottom: 48px; }
-      .card { min-height: 246px; padding: 24px; }
-      .section-heading p { display: none; }
-      .footer { align-items: flex-start; flex-direction: column; gap: 6px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .card, .arrow, .github-link { transition: none; }
-      .card:hover { transform: none; }
+    @media (max-width: 640px) {
+      .nav-inner { width: calc(100% - 32px); }
+      .nav-links { gap: 16px; }
+      .nav-links .project-nav { display: none; }
+      .hero { padding: 56px 20px 48px; }
+      h1 { font-size: 34px; }
+      .hero-text { font-size: 22px; }
+      .hero-tagline { font-size: 15px; }
+      .content { width: calc(100% - 32px); padding-bottom: 48px; }
+      .projects { grid-template-columns: 1fr; }
+      .project { padding: 20px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="header">
-      <a class="brand" href="./" aria-label="9527 学习笔记首页">
-        <span class="brand-mark">9527</span>
-        <span>学习笔记<small>LEARNING NOTES</small></span>
-      </a>
-      <a class="github-link" href="https://github.com/9527willyear" target="_blank" rel="noopener noreferrer" aria-label="访问我的 GitHub">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.55v-2.15c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.78 2.7 1.27 3.36.97.1-.75.4-1.27.73-1.56-2.57-.3-5.27-1.29-5.27-5.72 0-1.26.45-2.3 1.19-3.11-.12-.3-.52-1.47.11-3.07 0 0 .97-.31 3.17 1.19a10.9 10.9 0 0 1 5.78 0c2.2-1.5 3.17-1.19 3.17-1.19.63 1.6.23 2.77.11 3.07.74.81 1.19 1.85 1.19 3.11 0 4.44-2.71 5.42-5.29 5.71.42.36.79 1.06.79 2.14v3.17c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .7Z"/></svg>
-        <span>GitHub</span>
-      </a>
-    </header>
+  <nav class="nav" aria-label="主导航">
+    <div class="nav-inner">
+      <a class="brand" href="./">9527 学习笔记</a>
+      <div class="nav-links">
+        <a class="project-nav" href="https://9527willyear.github.io/linux-learning/">Linux</a>
+        <a class="project-nav" href="https://9527willyear.github.io/python-learning/">Python</a>
+        <a class="project-nav" href="https://9527willyear.github.io/car-testing/">车载测试</a>
+        <a href="https://github.com/9527willyear" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </nav>
 
-    <main>
-      <section class="hero" aria-labelledby="page-title">
-        <p class="eyebrow">KEEP LEARNING</p>
-        <h1 id="page-title">把学过的知识，<br><span class="title-line">整理成<span>随时可查</span>的文档。</span></h1>
-        <p class="hero-description">记录 Linux、Python 自动化与车载测试的学习过程。从基础概念到实际工作场景，边学边练，也欢迎一起交流。</p>
-      </section>
+  <main>
+    <section class="hero">
+      <h1>技术学习笔记</h1>
+      <p class="hero-text">Linux · Python 自动化 · 车载测试</p>
+      <p class="hero-tagline">记录学习过程，整理成可以随时查阅的文档。</p>
+      <div class="actions">
+        <a class="button button-primary" href="#projects">开始学习</a>
+        <a class="button button-alt" href="https://github.com/9527willyear" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </section>
 
-      <section aria-labelledby="projects-title">
-        <div class="section-heading">
-          <h2 id="projects-title">学习项目</h2>
-          <p>选择一个方向，开始学习</p>
-        </div>
+    <section class="content" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">学习项目</h2>
+      <div class="projects">
+        <a class="project" href="https://9527willyear.github.io/linux-learning/">
+          <h3>Linux 学习文档</h3>
+          <p>讲解常用命令、参数和注意事项，结合日志分析与测试岗位的实际场景练习。</p>
+          <span class="project-link">进入文档 →</span>
+        </a>
 
-        <div class="projects">
-          <a class="card" href="https://9527willyear.github.io/linux-learning/">
-            <div class="card-top">
-              <span class="icon">
-                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M5 16l7-4-7-4M13 12h6M5 5h14"/></svg>
-              </span>
-              <span class="card-number">01</span>
-            </div>
-            <h3>Linux 学习文档</h3>
-            <p class="card-description">从文件管理到日志分析，逐条讲清命令、参数和踩坑点，结合测试岗位场景练习。</p>
-            <div class="card-bottom">
-              <div class="tags"><span>命令详解</span><span>日志分析</span></div>
-              <span class="arrow" aria-hidden="true">→</span>
-            </div>
-          </a>
+        <a class="project" href="https://9527willyear.github.io/linux-terminal/">
+          <h3>Linux 在线练习终端</h3>
+          <p>在浏览器中练习 Linux 命令，使用预置文件和日志，配合学习文档动手操作。</p>
+          <span class="project-link">打开终端 →</span>
+        </a>
 
-          <a class="card terminal" href="https://9527willyear.github.io/linux-terminal/">
-            <div class="card-top">
-              <span class="icon">
-                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>
-              </span>
-              <span class="card-number">02</span>
-            </div>
-            <h3>Linux 在线练习终端</h3>
-            <p class="card-description">不用安装虚拟机，在浏览器里练习常用命令。配套虚拟文件与日志，学完即可动手验证。</p>
-            <div class="card-bottom">
-              <div class="tags"><span>在线练习</span><span>命令模拟</span></div>
-              <span class="arrow" aria-hidden="true">→</span>
-            </div>
-          </a>
+        <a class="project" href="https://9527willyear.github.io/python-learning/">
+          <h3>Python 与自动化测试</h3>
+          <p>包括 Python 基础、Web 自动化、接口自动化、APP 自动化、SQL 与数据库。</p>
+          <span class="project-link">进入文档 →</span>
+        </a>
 
-          <a class="card python" href="https://9527willyear.github.io/python-learning/">
-            <div class="card-top">
-              <span class="icon">
-                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5h6a3 3 0 0 1 3 3v4h-6a3 3 0 0 0-3 3v2H6a3 3 0 0 1-3-3v-3a3 3 0 0 1 3-3h8.5v-3h-6Z"/><path d="M15.5 20.5h-6a3 3 0 0 1-3-3v-4h6a3 3 0 0 0 3-3v-2H18a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H9.5v3h6Z"/></svg>
-              </span>
-              <span class="card-number">03</span>
-            </div>
-            <h3>Python 与自动化测试</h3>
-            <p class="card-description">从 Python 基础到 Web、接口、APP 自动化，补充 SQL 与数据库知识，面向实际测试工作。</p>
-            <div class="card-bottom">
-              <div class="tags"><span>Python</span><span>自动化</span><span>SQL</span></div>
-              <span class="arrow" aria-hidden="true">→</span>
-            </div>
-          </a>
+        <a class="project" href="https://9527willyear.github.io/car-testing/">
+          <h3>车载测试学习文档</h3>
+          <p>包括 CAN/LIN、车载以太网、UDS 诊断、ECU 刷写、ADB 调试与 CANoe。</p>
+          <span class="project-link">进入文档 →</span>
+        </a>
+      </div>
+    </section>
+  </main>
 
-          <a class="card car" href="https://9527willyear.github.io/car-testing/">
-            <div class="card-top">
-              <span class="icon">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 11 1.4-4.1A2.5 2.5 0 0 1 8.77 5h6.46a2.5 2.5 0 0 1 2.37 1.9L19 11M3 14a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v4H3v-4Z"/><path d="M5 18v2M19 18v2M7 14h.01M17 14h.01M8 8h8"/></svg>
-              </span>
-              <span class="card-number">04</span>
-            </div>
-            <h3>车载测试学习文档</h3>
-            <p class="card-description">系统梳理 CAN/LIN、车载以太网、UDS 诊断、刷写、ADB 与 CANoe，连接理论和测试实践。</p>
-            <div class="card-bottom">
-              <div class="tags"><span>车载总线</span><span>诊断</span><span>ADB</span></div>
-              <span class="arrow" aria-hidden="true">→</span>
-            </div>
-          </a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <span>© 2026 9527 · 持续学习，持续整理</span>
-      <span class="status">由 GitHub Pages 免费托管</span>
-    </footer>
-  </div>
+  <footer class="footer">© 2026 9527 学习笔记 · 由 GitHub Pages 托管</footer>
 </body>
 </html>
