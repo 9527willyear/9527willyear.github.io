@@ -128,6 +128,8 @@
     }
 
     h1 span { color: var(--primary); }
+    h1 .title-line { color: var(--text); white-space: nowrap; }
+    h1 .title-line span { color: var(--primary); }
 
     .hero-description {
       max-width: 590px;
@@ -317,7 +319,7 @@
       .github-link span { display: none; }
       .github-link { padding: 9px 11px; }
       .hero { padding: 48px 0 42px; }
-      h1 { font-size: 36px; letter-spacing: -0.04em; }
+      h1 { font-size: clamp(26px, 8.2vw, 34px); letter-spacing: -0.04em; }
       .hero-description { font-size: 15px; }
       .projects { grid-template-columns: 1fr; gap: 16px; padding-bottom: 48px; }
       .card { min-height: 246px; padding: 24px; }
@@ -347,7 +349,7 @@
     <main>
       <section class="hero" aria-labelledby="page-title">
         <p class="eyebrow">KEEP LEARNING</p>
-        <h1 id="page-title">把学过的知识，<br>整理成<span>随时可查</span>的文档。</h1>
+        <h1 id="page-title">把学过的知识，<br><span class="title-line">整理成<span>随时可查</span>的文档。</span></h1>
         <p class="hero-description">记录 Linux、Python 自动化与车载测试的学习过程。从基础概念到实际工作场景，边学边练，也欢迎一起交流。</p>
       </section>
 
